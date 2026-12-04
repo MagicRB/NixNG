@@ -103,7 +103,7 @@ in
                     config = {
                       _file = "${__curPos.file}:${toString __curPos.line}";
                       config = {
-                        nixpkgs.pkgs = lib.mkIf (x.nixpkgs != null) (lib.mkForce pkgs);
+                        nixpkgs.pkgs = lib.mkIf (x.nixpkgs == null) (lib.mkForce pkgs);
                         networking.domain = "${hostHostName}.${hostDomain}";
                       };
                       imports = [
